@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposal Redesign UI/UX RuangOSIS — SMAN 1 Sagaranten (Edisi Siswa SMA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Proposal Redesign UI/UX · Fresh Academic Pop (Soft Bento) · Khusus Gen Z / Siswa SMA (15–18 tahun) · Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono · #F5F7FB cloud canvas + #4F46E5 electric indigo + #10B981 mint + #F59E0B amber + #F43F5E coral · Pure CSS transitions & micro-interactions (Zero JS) */
+
+    :root {
+      --canvas: #F5F7FB;
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --mute: #64748B;
+      --line: #E2E8F0;
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --mint: #10B981;
+      --mint-dark: #047857;
+      --mint-soft: #ECFDF5;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --coral: #F43F5E;
+      --coral-dark: #BE123C;
+      --coral-soft: #FFF1F2;
+      --sky-soft: #E0F2FE;
+      --sky-dark: #0369A1;
+      --violet-soft: #F3E8FF;
+      --violet-dark: #6D28D9;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-indigo: 0 10px 25px rgba(79, 70, 229, 0.24);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --pad-x: clamp(20px, 7vw, 96px);
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 48px var(--pad-x) 88px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      margin: 0;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+    h1 {
+      font-size: clamp(34px, 4.5vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: clamp(24px, 2.8vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    p { margin: 0 0 14px; color: var(--ink-2); }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--indigo-dark); text-decoration: underline; text-underline-offset: 3px; }
+    code { font-family: var(--font-mono); font-size: 12.5px; }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%);
+      color: #FFFFFF;
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 52px);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-card h1 { color: #FFFFFF; }
+    .hero-card p { color: #CBD5E1; font-size: 17px; margin-top: 16px; max-width: 58ch; }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #E0E7FF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #34D399;
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+      50% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+    }
+    .hero-stats {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 14px;
+      color: #E2E8F0;
+    }
+    .hero-stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-stat-row strong {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: #FFFFFF;
+    }
+
+    .sec { margin-top: 56px; }
+    .sec-lead { max-width: 68ch; margin-bottom: 24px; font-size: 16px; }
+
+    /* Bento Research Grid */
+    .bento-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .bento-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 240ms var(--ease-spring), box-shadow 240ms var(--ease-spring), border-color 240ms ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #C7D2FE;
+    }
+    .bento-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    .bento-card p { font-size: 14px; line-height: 1.55; }
+
+    /* Color Palette Strip */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .swatch-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 220ms var(--ease-spring);
+    }
+    .swatch-card:hover { transform: translateY(-3px); }
+    .swatch-color { height: 76px; }
+    .swatch-info { padding: 12px 14px; }
+    .swatch-info strong { display: block; font-size: 14px; color: var(--ink); }
+    .swatch-info code { color: var(--mute); font-size: 12px; }
+    .swatch-info span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+
+    /* Live Preview Stage */
+    .preview-stage {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* High-Fi Phone Mockup */
+    .app-phone {
+      background: var(--canvas);
+      border: 8px solid #0F172A;
+      border-radius: 38px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+    .app-notch {
+      height: 28px;
+      background: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-notch::after {
+      content: "";
+      width: 76px;
+      height: 16px;
+      border-radius: 999px;
+      background: #1E293B;
+    }
+    .app-scroll {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .app-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .app-user { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-indigo);
+    }
+    .app-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--ink); line-height: 1.2; }
+    .app-role { font-size: 12px; color: var(--mute); }
+    .pill-period {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--indigo-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mission Hero Card inside Phone */
+    .mission-card {
+      background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-indigo);
+      transition: transform 240ms var(--ease-spring);
+    }
+    .mission-card:hover { transform: scale(1.015); }
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .mission-badge {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .mission-pct {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .mission-text { font-size: 13px; color: #E0E7FF; line-height: 1.4; margin-bottom: 12px; }
+    .progress-bg {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, #34D399 0%, #A7F3D0 50%, #34D399 100%);
+      background-size: 200% 100%;
+      border-radius: 999px;
+      animation: shimmerBar 2.8s linear infinite;
+    }
+    @keyframes shimmerBar {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Live Alert Card */
+    .live-alert {
+      background: var(--paper);
+      border: 1px solid #FDE68A;
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .live-title { font-size: 13px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .live-sub { font-size: 12px; color: var(--mute); }
+    .live-pulse { width: 8px; height: 8px; border-radius: 999px; background: var(--amber); animation: pulseAmber 1.8s infinite; }
+    @keyframes pulseAmber {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+    }
+    .btn-mini {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-spring), background 160ms ease;
+    }
+    .btn-mini:hover { background: var(--indigo); transform: scale(1.04); }
+    .btn-mini:active { transform: scale(0.95); }
+
+    /* Task Cards */
+    .task-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring), border-color 200ms ease;
+    }
+    .task-card:hover {
+      transform: translateY(-2px);
+      border-color: #C7D2FE;
+      box-shadow: var(--shadow-md);
+    }
+    .task-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .task-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-coral { background: var(--coral-soft); color: var(--coral-dark); }
+    .tag-indigo { background: var(--indigo-soft); color: var(--indigo-dark); }
+    .tag-mint { background: var(--mint-soft); color: var(--mint-dark); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber-dark); }
+    .tag-sky { background: var(--sky-soft); color: var(--sky-dark); }
+    .tag-violet { background: var(--violet-soft); color: var(--violet-dark); }
+    .task-meta { font-size: 12px; color: var(--mute); }
+
+    /* Floating Bottom Nav */
+    .app-bottom-nav {
+      margin: 0 12px 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .nav-tab {
+      padding: 7px 2px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mute);
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .nav-tab.active {
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+
+    /* Right Desktop Bento Preview */
+    .desktop-preview {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .desktop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .bento-kpi-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-tile {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      transition: transform 200ms var(--ease-spring), border-color 200ms ease;
+    }
+    .kpi-tile:hover { transform: translateY(-2px); border-color: #C7D2FE; }
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--mute); }
+
+    .kanban-modern {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .k-col {
+      background: var(--canvas);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .k-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 0 4px;
+    }
+    .k-count {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 12px;
+      color: var(--mute);
+    }
+    .avatar-stack { display: flex; align-items: center; margin-top: 8px; }
+    .av-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -6px;
+    }
+    .av-sm:first-child { margin-left: 0; }
+
+    /* Motion Lab Showcase */
+    .motion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .motion-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-pill-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: var(--shadow-indigo);
+      transition: transform 180ms var(--ease-spring), box-shadow 180ms ease;
+      cursor: pointer;
+    }
+    .demo-pill-btn:hover { transform: translateY(-2px) scale(1.02); }
+    .demo-pill-btn:active { transform: scale(0.95); }
+
+    .demo-card-lift {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: transform 240ms var(--ease-spring), background 200ms ease, border-color 200ms ease, box-shadow 240ms ease;
+    }
+    .demo-card-lift:hover {
+      transform: translateY(-4px);
+      background: var(--paper);
+      border-color: var(--indigo);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+    thead th {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 14px 18px;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--line);
+    }
+    tbody td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td:first-child { font-weight: 700; color: var(--ink); }
+
+    .sources-box {
+      margin-top: 16px;
+      padding: 20px 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .sources-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .sources-box li { margin-bottom: 6px; }
+
+    @media screen and (max-width: 1040px) {
+      .hero-card, .preview-stage { grid-template-columns: 1fr; }
+      .bento-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .motion-grid, .kanban-modern, .bento-kpi-3 { grid-template-columns: 1fr; }
+      .app-phone { max-width: 390px; margin: 0 auto; }
+    }
+    @media screen and (max-width: 600px) {
+      .bento-4, .palette-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero-card">
+      <div>
+        <div class="hero-pill"><span class="hero-dot"></span> Proposal Redesign UI/UX · SMAN 1 Sagaranten</div>
+        <h1>Dari Kesan “Mockup” ke Aplikasi OSIS yang Hidup untuk Anak SMA</h1>
+        <p>Riset desain antarmuka untuk pelajar Gen Z (usia 15–18 tahun): memadukan estetika <strong>Fresh Academic Pop</strong> (Soft Bento, warna berenergi, tipografi ekspresif, dan animasi responsif) tanpa mengorbankan kecepatan serta kerapian kerja pengurus OSIS.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-row"><span>Arah Visual</span><strong>Soft Bento Pop</strong></div>
+        <div class="hero-stat-row"><span>Radius Sudut</span><strong>16px – 22px</strong></div>
+        <div class="hero-stat-row"><span>Kecepatan Transisi</span><strong>180–260 ms</strong></div>
+        <div class="hero-stat-row"><span>Target Layar</span><strong>Thumb-Zone PWA</strong></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Kenapa tampilan lama terasa seperti “mockup” dan apa yang dicari siswa SMA?</h2>
+      <p class="sec-lead">Berdasarkan <a href="https://www.smashingmagazine.com/2024/10/designing-for-gen-z/" target="_blank" rel="noopener noreferrer">panduan UX untuk Gen Z (Smashing Magazine)</a> dan <a href="https://medium.com/@sneh_sagar/mobile-app-ux-design-best-practices-what-actually-keeps-users-coming-back-in-2026-ef91ae6e478c" target="_blank" rel="noopener noreferrer">riset mobile UX 2026</a>, pelajar SMA menolak aplikasi yang kaku seperti <em>spreadsheet</em> korporat — mereka terbiasa dengan interaksi halus ala Spotify, Notion, Discord, dan Instagram, namun tetap butuh struktur yang jujur dan super cepat.</p>
+      <div class="bento-4">
+        <div class="bento-card">
+          <div class="bento-icon" style="background: var(--indigo-soft); color: var(--indigo-dark);">01</div>
+          <h3>Hidup tapi Tidak Kekanak-kanakan</h3>
+          <p>Ganti border hitam 2px yang kaku dengan kartu putih bersih di atas kanvas <em>cloud</em> <code>#F5F7FB</code>, sudut membulat <code>18px</code>, dan bayangan lembut sehingga terasa seperti aplikasi modern sungguhan.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" style="background: var(--mint-soft); color: var(--mint-dark);">02</div>
+          <h3>Zona Jempol (Thumb-Zone)</h3>
+          <p>Elemen aksi utama berada di paruh bawah layar dengan <em>floating bottom nav</em> 5 tab berlabel jelas dan tinggi sentuh minimal <code>44px</code> agar nyaman dipakai satu tangan di sela jam istirahat.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" style="background: var(--amber-soft); color: var(--amber-dark);">03</div>
+          <h3>Identitas Visual Berwarna</h3>
+          <p>Gunakan <em>pastel badge</em> berbeda untuk setiap Sekbid dan status prioritas agar mata pelajar bisa memindai siapa mengerjakan apa dalam hitungan kurang dari 2 detik tanpa membaca paragraf panjang.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" style="background: var(--coral-soft); color: var(--coral-dark);">04</div>
+          <h3>Gerak Cepat &amp; Bermakna</h3>
+          <p>Bukan animasi berat yang bikin lemot: cukup <em>spring ease</em> <code>180–260ms</code>, efek tekan <code>scale(0.97)</code>, progress bar berkilau halus, dan titik <em>live</em> berdenyut pada rapat yang sedang berlangsung.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Palet warna “Fresh Academic Pop”</h2>
+      <p class="sec-lead">Satu warna identitas kuat (<strong>Electric Indigo</strong>) dipadukan dengan aksen fungsional segar agar tetap terlihat berwibawa saat dilihat Guru Pembina OSIS, sekaligus penuh energi bagi siswa SMA.</p>
+      <div class="palette-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #F5F7FB;"></div>
+          <div class="swatch-info"><strong>Cloud Canvas</strong><code>#F5F7FB</code><span>Latar utama lembut, nyaman di mata</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: linear-gradient(135deg, #4F46E5, #6366F1);"></div>
+          <div class="swatch-info"><strong>Electric Indigo</strong><code>#4F46E5</code><span>Brand, CTA, progres Misi</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #10B981;"></div>
+          <div class="swatch-info"><strong>Fresh Mint</strong><code>#10B981</code><span>Selesai, disetujui Pembina</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #F59E0B;"></div>
+          <div class="swatch-info"><strong>Sunset Amber</strong><code>#F59E0B</code><span>Rapat live, menunggu review</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #F43F5E;"></div>
+          <div class="swatch-info"><strong>Coral Rose</strong><code>#F43F5E</code><span>Tenggat H-2, revisi, bentrok</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Pratinjau UI Baru: Mobile PWA &amp; Desktop Dashboard</h2>
+      <p class="sec-lead">Arahkan kursor (<em>hover</em>) ke kartu, tombol, dan tab navigasi di bawah untuk merasakan langsung kedalaman bayangan, efek angkat halus, animasi kilau <em>progress bar</em>, dan titik notifikasi aktif.</p>
+
+      <div class="preview-stage">
+        <!-- Mobile Phone High-Fi Preview -->
+        <div class="app-phone">
+          <div class="app-notch"></div>
+          <div class="app-scroll">
+            <div class="app-topbar">
+              <div class="app-user">
+                <div class="avatar">NR</div>
+                <div>
+                  <div class="app-name">Halo, Nadia</div>
+                  <div class="app-role">Sekbid 9 · TIK &amp; Media</div>
+                </div>
+              </div>
+              <span class="pill-period">2026/2027</span>
+            </div>
+
+            <div class="mission-card">
+              <div class="mission-top">
+                <span class="mission-badge">Misi #2 · Digitalisasi</span>
+                <span class="mission-pct">68%</span>
+              </div>
+              <div class="mission-text">Seluruh publikasi &amp; dokumentasi event SMAN 1 Sagaranten terarsip rapi.</div>
+              <div class="progress-bg"><div class="progress-fill"></div></div>
+            </div>
+
+            <div class="live-alert">
+              <div>
+                <div class="live-title"><span class="live-pulse"></span> Rapat Pleno #04 Live</div>
+                <div class="live-sub">Aula Sekolah · 28/34 hadir</div>
+              </div>
+              <span class="btn-mini">Absen QR</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-family:var(--font-display); font-size:15px;">Tugas Saya</strong>
+              <span style="font-size:12px; color:var(--indigo-dark); font-weight:600;">Lihat semua</span>
+            </div>
+
+            <div class="task-card">
+              <div class="task-top">
+                <span class="task-title">Finalisasi poster Class Meeting</span>
+                <span class="tag tag-coral">H-2</span>
+              </div>
+              <div class="task-meta">Menunggu teks juknis dari Sekbid 4</div>
+              <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                <span class="tag tag-violet">Sekbid 9</span>
+                <span class="tag tag-indigo">Dikerjakan</span>
+              </div>
+            </div>
+
+            <div class="task-card">
+              <div class="task-top">
+                <span class="task-title">Unggah nota cetak banner</span>
+                <span class="tag tag-amber">H-5</span>
+              </div>
+              <div class="task-meta">Proker: HUT Sekolah · Maks WebP 250KB</div>
+              <div style="margin-top:8px; display:flex; gap:6px;">
+                <span class="tag tag-mint">Struk Siap</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-bottom-nav">
+            <div class="nav-tab active">Beranda</div>
+            <div class="nav-tab">Proker</div>
+            <div class="nav-tab">Rapat</div>
+            <div class="nav-tab">Kas</div>
+            <div class="nav-tab">Menu</div>
+          </div>
+        </div>
+
+        <!-- Desktop Bento Preview -->
+        <div class="desktop-preview">
+          <div class="desktop-head">
+            <div>
+              <h3 style="font-size:20px;">Dashboard OSIS · SMAN 1 Sagaranten</h3>
+              <span style="font-size:13px; color:var(--mute);">Tampilan Desktop BPH, Ketua Sekbid &amp; Pembina</span>
+            </div>
+            <span class="demo-pill-btn" style="margin-top:0;">+ Buat Proker Baru</span>
+          </div>
+
+          <div class="bento-kpi-3">
+            <div class="kpi-tile">
+              <div class="kpi-label">Proker Berjalan</div>
+              <div class="kpi-num">6 <span style="font-size:14px; font-weight:600; color:var(--mint-dark);">aktif</span></div>
+              <span class="tag tag-mint">0 bentrok jadwal</span>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Approval Pembina</div>
+              <div class="kpi-num">2 <span style="font-size:14px; font-weight:600; color:var(--amber-dark);">antre</span></div>
+              <span class="tag tag-amber">Rata-rata 18 jam</span>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Serapan Kas</div>
+              <div class="kpi-num">61%</div>
+              <span class="tag tag-sky">Rp2,15 jt / Rp3,5 jt</span>
+            </div>
+          </div>
+
+          <div class="kanban-modern">
+            <div class="k-col">
+              <div class="k-head">Rencana <span class="k-count">2</span></div>
+              <div class="task-card">
+                <div class="task-title">Susun juknis futsal</div>
+                <div style="margin-top:6px;"><span class="tag tag-sky">Sekbid 4</span></div>
+                <div class="avatar-stack">
+                  <div class="av-sm" style="background:#0284C7;">RK</div>
+                  <div class="av-sm" style="background:#0F766E;">DM</div>
+                </div>
+              </div>
+            </div>
+            <div class="k-col">
+              <div class="k-head">Dikerjakan <span class="k-count">2</span></div>
+              <div class="task-card" style="border-left: 3px solid var(--indigo);">
+                <div class="task-title">Desain poster utama</div>
+                <div style="margin-top:6px; display:flex; gap:4px; flex-wrap:wrap;">
+                  <span class="tag tag-violet">Sekbid 9</span>
+                  <span class="tag tag-coral">H-2</span>
+                </div>
+                <div class="avatar-stack">
+                  <div class="av-sm" style="background:#4F46E5;">NR</div>
+                </div>
+              </div>
+            </div>
+            <div class="k-col">
+              <div class="k-head">Selesai <span class="k-count">3</span></div>
+              <div class="task-card">
+                <div class="task-title">Draft RAB disetujui</div>
+                <div style="margin-top:6px;"><span class="tag tag-mint">Bendahara OK</span></div>
+                <div class="avatar-stack">
+                  <div class="av-sm" style="background:#10B981;">AL</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Spesifikasi transisi &amp; micro-interactions</h2>
+      <div class="motion-grid">
+        <div class="motion-card">
+          <h3>Tombol Taktil (Press Spring)</h3>
+          <p style="font-size:13.5px;">Memberi rasa klik fisik yang menyenangkan saat siswa menekan tombol utama di layar ponsel.</p>
+          <span class="demo-pill-btn">Coba Hover / Klik</span>
+        </div>
+        <div class="motion-card">
+          <h3>Kartu Angkat Lembut (Hover Lift)</h3>
+          <p style="font-size:13.5px;">Dipakai pada kartu proker dan Kanban desktop dengan <code>cubic-bezier(0.22, 1, 0.36, 1)</code> berdurasi <code>240ms</code>.</p>
+          <div class="demo-card-lift">Arahkan kursor ke kartu ini</div>
+        </div>
+        <div class="motion-card">
+          <h3>Paket Animasi di Next.js</h3>
+          <p style="font-size:13.5px;">Gunakan <strong>Framer Motion</strong> ringan (<code>&lt;motion.div layout&gt;</code>) hanya untuk perpindahan tab, <em>modal sheet</em>, dan kartu Kanban; hormati <code>prefers-reduced-motion</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Ringkasan perubahan: UI lama (Mockup) vs UI baru</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek UI</th>
+              <th>Versi Sebelumnya (Terasa Mockup)</th>
+              <th>Versi Baru (Fresh Academic Pop)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Latar &amp; Kartu</td>
+              <td>Putih polos dengan garis border hitam/abu tegas</td>
+              <td>Kanvas lembut <code>#F5F7FB</code> + kartu putih <code>rounded-2xl</code> dengan bayangan halus</td>
+            </tr>
+            <tr>
+              <td>Tipografi</td>
+              <td>Space Grotesk + teks mono di banyak label</td>
+              <td><code>Bricolage Grotesque</code> (judul/angka) + <code>Plus Jakarta Sans</code> (isi), tabular numerals untuk kas</td>
+            </tr>
+            <tr>
+              <td>Warna Aksen</td>
+              <td>Hanya biru korporat &amp; abu netral</td>
+              <td>Electric Indigo + Mint + Amber + Coral + pastel badge unik per Sekbid</td>
+            </tr>
+            <tr>
+              <td>Navigasi Mobile</td>
+              <td>Bar bawah datar nempel tepi layar</td>
+              <td><em>Floating bottom nav</em> membulat <code>22px</code> dengan pill indikator aktif lembut</td>
+            </tr>
+            <tr>
+              <td>Animasi</td>
+              <td>Statis tanpa umpan balik sentuh</td>
+              <td>Press spring, hover lift, shimmer progress misi, &amp; pulsing dot rapat live</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sources-box">
+        <strong>Rujukan Riset UX Gen Z &amp; Mobile:</strong>
+        <ul>
+          <li><a href="https://www.smashingmagazine.com/2024/10/designing-for-gen-z/" target="_blank" rel="noopener noreferrer">Designing For Gen Z: Expectations And UX Guidelines — Smashing Magazine</a></li>
+          <li><a href="https://medium.com/@sneh_sagar/mobile-app-ux-design-best-practices-what-actually-keeps-users-coming-back-in-2026-ef91ae6e478c" target="_blank" rel="noopener noreferrer">Mobile App UX Design Best Practices (Thumb-Zone &amp; Speed)</a></li>
+          <li><a href="https://www.onething.design/post/designing-for-gen-z" target="_blank" rel="noopener noreferrer">6 UX Design Principles for Engaging Gen Z Users — Onething</a></li>
+          <li><a href="https://www.inspoai.io/blogs/micro-interaction-design-examples" target="_blank" rel="noopener noreferrer">Micro-Interaction Design Examples That Make Products Feel Alive</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
